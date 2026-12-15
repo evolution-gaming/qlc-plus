@@ -3,6 +3,7 @@ import com.typesafe.tools.mima.core.*
 
 lazy val commonSettings = Seq(
   organization := "com.evolutiongaming",
+  publishTo := Some(Resolver.evolutionReleases),
   homepage := Some(new URL("http://github.com/evolution-gaming/qlc-plus")),
   startYear := Some(2020),
   organizationName := "Evolution Gaming",
