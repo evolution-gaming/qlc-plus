@@ -29,9 +29,16 @@ val alias: Seq[sbt.Def.Setting[?]] =
 
 lazy val root = project
   .in(file("."))
+  .settings(name := "qlc-plus-root")
+  .settings(commonSettings)
+  .settings(publish / skip := true)
+  .settings(alias)
+  .aggregate(akka, pekko)
+
+lazy val akka = project
+  .in(file("akka"))
   .settings(name := "qlc-plus")
   .settings(commonSettings)
-  .settings(alias)
   .settings(
     libraryDependencies ++= Seq(
       `scala-tools`,
@@ -44,5 +51,24 @@ lazy val root = project
       Logback.classic % Test,
       scalatest % Test,
       `akka-tools-test` % Test,
+    ),
+  )
+
+lazy val pekko = project
+  .in(file("pekko"))
+  .settings(name := "qlc-plus-pekko")
+  .settings(commonSettings)
+  .settings(
+    libraryDependencies ++= Seq(
+      `scala-tools`,
+      Pekko.actor,
+      Pekko.stream,
+      Pekko.testkit % Test,
+      Pekko.slf4j % Test,
+      PekkoHttp.core,
+      Logback.core % Test,
+      Logback.classic % Test,
+      scalatest % Test,
+      `pekko-tools-test` % Test,
     ),
   )

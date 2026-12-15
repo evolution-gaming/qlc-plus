@@ -20,6 +20,21 @@ object Dependencies {
     val core = "com.typesafe.akka" %% "akka-http-core" % version
   }
 
+  object Pekko {
+    private val version = "1.7.1"
+    val actor = "org.apache.pekko" %% "pekko-actor" % version
+    val testkit = "org.apache.pekko" %% "pekko-testkit" % version
+    val stream = "org.apache.pekko" %% "pekko-stream" % version
+    val slf4j = "org.apache.pekko" %% "pekko-slf4j" % version
+  }
+
+  object PekkoHttp {
+    private val version = "1.4.2"
+    val core = "org.apache.pekko" %% "pekko-http-core" % version
+  }
+
+  val `pekko-tools-test` = "com.evolution" %% "pekko-extension-tools-test" % "2.2.0"
+
   object Logback {
     private val version = "1.2.3"
     val core = "ch.qos.logback" % "logback-core" % version
