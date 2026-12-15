@@ -3,19 +3,20 @@ import com.typesafe.tools.mima.core.*
 
 lazy val commonSettings = Seq(
   organization := "com.evolutiongaming",
-  homepage := Some(new URL("http://github.com/evolution-gaming/qlc-plus")),
+  publishTo := Some(Resolver.evolutionReleases),
+  homepage := Some(uri("http://github.com/evolution-gaming/qlc-plus")),
   startYear := Some(2020),
   organizationName := "Evolution Gaming",
-  organizationHomepage := Some(url("http://evolutiongaming.com")),
+  organizationHomepage := Some(uri("http://evolutiongaming.com")),
   scalaVersion := crossScalaVersions.value.head,
-  crossScalaVersions := Seq("2.13.18", "3.3.8"),
+  crossScalaVersions := Seq("2.13.18", "3.3.9"),
   Compile / doc / scalacOptions ++= Seq("-groups", "-implicits", "-no-link-warnings"),
-  licenses := Seq(("MIT", url("https://opensource.org/licenses/MIT"))),
+  licenses := Seq(("MIT", uri("https://opensource.org/licenses/MIT"))),
   scalacOptsFailOnWarn := Some(false),
   /*testOptions in Test ++= Seq(Tests.Argument(TestFrameworks.ScalaTest, "-oUDNCXEHLOPQRM"))*/
   libraryDependencies ++= {
     scalaBinaryVersion.value match {
-      case "2.13" => Seq(compilerPlugin(`kind-projector` cross CrossVersion.full))
+      case "2.13" => Seq(compilerPlugin(`kind-projector`.cross(CrossVersion.full)))
       case _ => Nil
     }
   },
