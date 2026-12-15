@@ -1,10 +1,10 @@
 package com.evolutiongaming.qlcplus
 
-import akka.actor.{PoisonPill, Status}
-import akka.http.scaladsl.model.Uri
-import akka.http.scaladsl.model.ws._
-import akka.testkit.{TestActorRef, TestProbe}
-import com.evolutiongaming.test.ActorSpec
+import com.evolution.pekko.tools.test.ActorSpec
+import org.apache.pekko.actor.{PoisonPill, Status}
+import org.apache.pekko.http.scaladsl.model.Uri
+import org.apache.pekko.http.scaladsl.model.ws._
+import org.apache.pekko.testkit.{TestActorRef, TestProbe}
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 

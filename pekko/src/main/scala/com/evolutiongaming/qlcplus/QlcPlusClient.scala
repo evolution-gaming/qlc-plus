@@ -1,12 +1,12 @@
 package com.evolutiongaming.qlcplus
 
-import akka.NotUsed
-import akka.actor.{Actor, ActorLogging, ActorRef, PoisonPill, Props, Stash, Status, Terminated}
-import akka.http.scaladsl.Http
-import akka.http.scaladsl.model.Uri
-import akka.http.scaladsl.model.ws._
-import akka.stream.scaladsl.{Keep, Sink, Source}
-import akka.stream.{CompletionStrategy, OverflowStrategy}
+import org.apache.pekko.NotUsed
+import org.apache.pekko.actor.{Actor, ActorLogging, ActorRef, PoisonPill, Props, Stash, Status, Terminated}
+import org.apache.pekko.http.scaladsl.Http
+import org.apache.pekko.http.scaladsl.model.Uri
+import org.apache.pekko.http.scaladsl.model.ws._
+import org.apache.pekko.stream.scaladsl.{Keep, Sink, Source}
+import org.apache.pekko.stream.{CompletionStrategy, OverflowStrategy}
 
 import scala.util.{Failure, Success}
 

@@ -13,3 +13,9 @@ resolvers += Resolver.bintrayRepo("evolutiongaming", "maven")
 
 libraryDependencies += "com.evolutiongaming" %% "qlc-plus" % "1.0.0"
 ```
+
+For Pekko use the `qlc-plus-pekko` artifact, the same client built on Pekko:
+
+```scala
+libraryDependencies += "com.evolutiongaming" %% "qlc-plus-pekko" % "<version>"
+```
